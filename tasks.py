@@ -21,9 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
-_MISSING = (
-    "{target} is not wired up yet; it lands in {milestone}. Nothing to do for now."
-)
+_MISSING = "{target} is not wired up yet; it lands in {milestone}. Nothing to do for now."
 
 
 def _run(argv: list[str]) -> int:
