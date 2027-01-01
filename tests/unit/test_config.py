@@ -21,7 +21,9 @@ def test_costs_are_usd_with_defaults():
     assert c.currency == "USD"
     assert c.line_down_cost_per_day == {"A": 2000.0, "B": 500.0, "C": 100.0}
     assert c.expedite_success.reliable > c.expedite_success.chronically_late
-    assert c.threshold_cost_matrix.c_false_negative / c.threshold_cost_matrix.c_false_positive == 5.0
+    assert (
+        c.threshold_cost_matrix.c_false_negative / c.threshold_cost_matrix.c_false_positive == 5.0
+    )
 
 
 def test_policy_defaults():
@@ -32,7 +34,9 @@ def test_policy_defaults():
 
 
 def test_llm_provider_chain_groq_first_gemini_then_openrouter():
-    l = load_llm()
-    assert l.mode in {"live", "replay", "template"}
-    assert [p.name for p in l.providers] == ["groq", "gemini", "openrouter"]
-    assert all(p.key_env in {"GROQ_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY"} for p in l.providers)
+    llm = load_llm()
+    assert llm.mode in {"live", "replay", "template"}
+    assert [p.name for p in llm.providers] == ["groq", "gemini", "openrouter"]
+    assert all(
+        p.key_env in {"GROQ_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY"} for p in llm.providers
+    )

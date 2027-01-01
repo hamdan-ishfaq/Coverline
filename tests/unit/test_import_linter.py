@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_import_linter_passes() -> None:
     proc = subprocess.run(
-        [sys.executable, "-m", "import_linter.cli"],
+        [str(Path(sys.executable).parent / "lint-imports")],
         cwd=ROOT,
         capture_output=True,
         text=True,

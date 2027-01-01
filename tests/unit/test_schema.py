@@ -19,9 +19,9 @@ def conns():
 
 @pytest.mark.parametrize("db_name", sorted(DATABASES))
 def test_all_databases_build(conns, db_name):
-    tables = conns[db_name].execute(
-        "SELECT name FROM sqlite_master WHERE type = 'table'"
-    ).fetchall()
+    tables = (
+        conns[db_name].execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall()
+    )
     assert len(tables) >= 1
 
 
@@ -38,13 +38,11 @@ def test_audit_log_accepts_insert(conns):
 
 def test_audit_log_rejects_update(conns):
     conn = conns["state"]
-    with pytest.raises(sqlite3.IntegrityError):
-        with conn:
-            conn.execute("UPDATE audit_log SET payload = 'tampered' WHERE entry_id = 1")
+    with pytest.raises(sqlite3.IntegrityError), conn:
+        conn.execute("UPDATE audit_log SET payload = 'tampered' WHERE entry_id = 1")
 
 
 def test_audit_log_rejects_delete(conns):
     conn = conns["state"]
-    with pytest.raises(sqlite3.IntegrityError):
-        with conn:
-            conn.execute("DELETE FROM audit_log WHERE entry_id = 1")
+    with pytest.raises(sqlite3.IntegrityError), conn:
+        conn.execute("DELETE FROM audit_log WHERE entry_id = 1")

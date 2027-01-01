@@ -20,15 +20,22 @@ from pathlib import Path
 
 TOKEN_PATTERNS = [
     re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),  # GitHub PATs / OAuth / user
-    re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),          # OpenAI-style keys
-    re.compile(r"\bAIza[0-9A-Za-z_\-]{20,}\b"),      # Google API keys
-    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),             # AWS access key ids
+    re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),  # OpenAI-style keys
+    re.compile(r"\bAIza[0-9A-Za-z_\-]{20,}\b"),  # Google API keys
+    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),  # AWS access key ids
     re.compile(r"\b(?:xox[baprs]-|xoxr-)[A-Za-z0-9\-]+"),  # Slack
-    re.compile(r"\bSAP[A-Z0-9\-_/]{20,}\b"),         # SAP env markers (assumption: e.g. SAP_JWT)
+    re.compile(r"\bSAP[A-Z0-9\-_/]{20,}\b"),  # SAP env markers (assumption: e.g. SAP_JWT)
 ]
 
-SKIP_DIRS = {".git", ".venv", "node_modules", "__pycache__", "evals/cache",
-             "models/artifacts", ".github"}
+SKIP_DIRS = {
+    ".git",
+    ".venv",
+    "node_modules",
+    "__pycache__",
+    "evals/cache",
+    "models/artifacts",
+    ".github",
+}
 SKIP_FILES = {".gitignore", ".secret-terms", "requirements.lock"}
 
 
@@ -61,7 +68,9 @@ def scan_files(files: list[Path]) -> list[tuple[Path, str]]:
 
 
 def scan_term_list(text: str, root: Path) -> list[tuple[Path, str]]:
-    terms = [line.strip() for line in text.splitlines() if line.strip() and not line.startswith("#")]
+    terms = [
+        line.strip() for line in text.splitlines() if line.strip() and not line.startswith("#")
+    ]
     if not terms:
         return []
     hits: list[tuple[Path, str]] = []

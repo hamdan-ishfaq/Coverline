@@ -50,6 +50,9 @@ addopts = "-q"
 
 # Dependency rules from TRD Section 3, enforced by `lint-imports`
 # (see tests/unit/test_import_linter.py).
+[tool.importlinter]
+root_packages = ["agent", "app", "config", "data_gen", "engine", "evals", "models", "sap_schema"]
+
 [[tool.importlinter.contracts]]
 name = "engine imports only sap_schema and config"
 type = "forbidden"
